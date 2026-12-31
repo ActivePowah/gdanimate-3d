@@ -1,7 +1,7 @@
 @tool
 @icon("animate_symbol_3d.svg")
 class_name AnimateSymbol3D
-extends SpriteBase3D
+extends MeshInstance3D
 ## Node that plays out a symbol from Flash/Adobe Animate.
 ##
 ## Symbols can be stored in different formats but are accepted
@@ -187,7 +187,7 @@ func _notification(what: int) -> void:
 				play(&"" if autoplay == &" " else autoplay)
 
 		NOTIFICATION_READY:
-			_last_backbuffer_transform = _get_backbuffer_transform()
+			#_last_backbuffer_transform = _get_backbuffer_transform() #TODO: Marking so I don't forget to implement
 			_last_var_setup(&"self_modulate")
 			_last_var_setup(&"material")
 			_last_var_setup(&"light_mask")
@@ -211,12 +211,13 @@ func _notification(what: int) -> void:
 			for key: StringName in _last_values:
 				_last_var_check(key)
 
-			var backbuffer_transform := _get_backbuffer_transform()
-			if backbuffer_transform != _last_backbuffer_transform:
-				_last_backbuffer_transform = backbuffer_transform
-
-				if (not _frame_dirty) and is_instance_valid(_current_library):
-					_current_library.update_3d(self)
+			#TODO: Marking so I don't forget
+			#var backbuffer_transform := _get_backbuffer_transform()
+			#if backbuffer_transform != _last_backbuffer_transform:
+			#	_last_backbuffer_transform = backbuffer_transform
+#
+			#	if (not _frame_dirty) and is_instance_valid(_current_library):
+			#		_current_library.update_3d(self)
 
 			_frame_dirty = false
 
@@ -386,15 +387,15 @@ func _on_redraw_requested() -> void:
 
 func _queue_redraw() -> void:
 	_frame_dirty = true
-	queue_redraw()
+	#queue_redraw() #TODO: Implement an actual queue_redraw for 3D
 
+#TODO: Implement this method for 3D
+#func _get_backbuffer_transform() -> Transform2D:
+#	return get_viewport().get_stretch_transform() * get_global_transform_with_canvas()
 
-func _get_backbuffer_transform() -> Transform2D:
-	return get_viewport().get_stretch_transform() * get_global_transform_with_canvas()
-
-
+#TODO: Make this whole region actually work
 func _clear_canvas_item(clear_pool: bool) -> void:
-	RenderingServer.canvas_item_clear(get_canvas_item())
+	#RenderingServer.canvas_item_clear(get_canvas_item())
 
 	if clear_pool:
 		_clear_canvas_item_pool()
