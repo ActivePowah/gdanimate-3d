@@ -180,3 +180,11 @@ func get_symbol_rect(symbol: StringName) -> Rect2:
 
 func export() -> void:
 	SparrowAtlasExporter.export(self)
+
+
+func draw_3d(target: AnimateSymbol3D) -> void:
+	pass
+	
+
+func update_3d(target: AnimateSymbol3D) -> void:
+	pass

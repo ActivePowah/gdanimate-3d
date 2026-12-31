@@ -77,3 +77,10 @@ func get_symbol_rect(key: StringName) -> Rect2
 
 @abstract
 func has_symbol(symbol: StringName) -> bool
+
+
+@abstract
+func update_3d(target: AnimateSymbol3D) -> void
+
+@abstract
+func draw_3d(target: AnimateSymbol3D) -> void
